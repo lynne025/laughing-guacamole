@@ -1,0 +1,19 @@
+# Obsidian vault .gitignore
+# 排除插件中的敏感配置（可能含 API Key）
+.obsidian/plugins/copilot/
+.obsidian/plugins/obsidian-weread-plugin/
+.obsidian/plugins/pdf-plus/
+.obsidian/plugins/obsidian-custom-frames/
+.obsidian/plugins/hotkey-helper/
+.obsidian/plugins/obsidian-markmind/
+.obsidian/themes/
+.obsidian/workspace.json
+.obsidian/graph.json
+
+# 缓存和临时文件
+.obsidian/cache/
+.obsidian/workspace-mobile.json
+
+# 系统文件
+Thumbs.db
+.DS_Store
