@@ -1,0 +1,21 @@
+# 息流工具箱 - 依赖清单
+
+# 核心依赖
+requests>=2.28.0
+
+# 网页抓取（可选，推荐安装）
+beautifulsoup4>=4.11.0
+lxml>=4.9.0
+
+# 高反爬网站支持（可选）
+# cloudscraper>=1.2.58
+# playwright>=1.40.0
+
+# AI 摘要支持（可选）
+# openai>=1.0.0
+
+# 定时任务（可选）
+# schedule>=1.2.0
+
+# 增强功能（可选）
+# python-dotenv>=1.0.0

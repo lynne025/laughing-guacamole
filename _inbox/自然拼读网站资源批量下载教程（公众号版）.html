@@ -1,0 +1,169 @@
+<section style="padding: 10px 16px; font-family: -apple-system, 'Microsoft YaHei', 'PingFang SC', sans-serif; color: #333; line-height: 1.8; font-size: 15px; background: #fff;">
+
+<!-- 标题 -->
+<h1 style="font-size: 20px; font-weight: 700; text-align: center; color: #2C5F8A; margin: 20px 0 8px; letter-spacing: 1px;">自然拼读宝藏网站，我用Python一口气全下载了</h1>
+<h2 style="font-size: 16px; font-weight: 400; text-align: center; color: #7A9BB5; margin: 0 0 25px; letter-spacing: 1px;">Jolly Learning &amp; Phonics.com 资源离线保存攻略</h2>
+
+<!-- 引言 -->
+<section style="background: #E8F0FE; padding: 14px 16px; border-radius: 8px; margin-bottom: 20px; font-size: 14px; color: #2C5F8A;">
+  🎯 两个顶级自然拼读网站，资源丰富但在线浏览总卡顿？怕哪天打不开？<br>
+  本文教你用AI写一个Python脚本，把整个网站可下载的PDF按分类一键保存到本地。
+</section>
+
+<!-- ==================== 01 ==================== -->
+<h2 style="font-size: 17px; font-weight: 700; color: #2C5F8A; border-left: 4px solid #5B9BD5; padding-left: 10px; margin: 28px 0 12px;">01 两个网站，够鸡娃很久了</h2>
+
+<p style="margin-bottom: 10px;">带孩子学自然拼读，我一直在用这两个网站：</p>
+
+<section style="background: #F5F8FC; padding: 12px 16px; border-radius: 8px; margin-bottom: 12px;">
+  <p style="margin: 0 0 6px;"><strong style="color: #2C5F8A;">🔗 Jolly Learning</strong><br>
+  <span style="font-size: 13px; color: #666;">jollylearning.com</span></p>
+  <p style="margin: 0; font-size: 13px;">Jolly Phonics官方出品，内容非常系统。有配套的练习册PDF、闪卡、歌曲歌词、家长指导手册，按照"42个音"的体系分步教学。</p>
+</section>
+
+<section style="background: #F5F8FC; padding: 12px 16px; border-radius: 8px; margin-bottom: 14px;">
+  <p style="margin: 0 0 6px;"><strong style="color: #2C5F8A;">🔗 Phonics.com</strong><br>
+  <span style="font-size: 13px; color: #666;">www.phonics.com</span></p>
+  <p style="margin: 0; font-size: 13px;">一个老牌自然拼读学习网站，按年级和阶段划分，每个发音都有对应的PDF练习页，适合打印出来给孩子做。</p>
+</section>
+
+<p style="margin-bottom: 14px;">平时在线看看没问题，但说实话——<strong>万一哪天网站改版、资源下架、或者网络抽风，就没了</strong>。而且每次要用都要打开网页翻半天，不如一次性下载到本地，想打印就打印，想复习就复习。</p>
+
+<p style="margin-bottom: 14px;">但问题来了：这两个网站的资源分布在不同分类下，一个一个手动点开下载，几十上百个PDF，手都得点断。</p>
+
+<p style="margin-bottom: 14px;">所以我让AI帮我写了个Python脚本——<strong>自动爬取、按分类保存、断点续传、失败重试</strong>，一条龙搞定。</p>
+
+<!-- ==================== 02 ==================== -->
+<h2 style="font-size: 17px; font-weight: 700; color: #2C5F8A; border-left: 4px solid #5B9BD5; padding-left: 10px; margin: 28px 0 12px;">02 我是怎么让AI干活的</h2>
+
+<p style="margin-bottom: 10px;">我用的是OpenCode，一个AI编程助手。我只发了一段话给它：</p>
+
+<section style="background: #F0F0F0; padding: 14px 18px; border-radius: 6px; margin-bottom: 14px; font-size: 13px; color: #333; font-family: 'Courier New', monospace; border-left: 3px solid #5B9BD5;">
+  <p style="margin: 0; line-height: 1.6;">
+帮我写一个Python脚本，把这个网页里所有可以下载的PDF文件都下载下来：https://jollylearning.com/<br><br>
+要求：<br>
+1. 自动识别页面里所有PDF链接<br>
+2. 下载到E:\jolly learning这个文件夹里，且一定要根据网页的分类帮我直接分类好<br>
+3. 跳过已经下载过的文件，避免重复<br>
+4. 下载失败时自动重试2次
+  </p>
+</section>
+
+<p style="margin-bottom: 10px;">然后AI就开始"拼命干活"了——</p>
+
+<ul style="padding-left: 20px; margin: 6px 0 14px; font-size: 14px;">
+  <li style="margin-bottom: 6px;">它先 <strong>联网搜索</strong> Jolly Learning的网站结构，搞清楚PDF藏在哪些页面下</li>
+  <li style="margin-bottom: 6px;">然后 <strong>编写Python脚本</strong>，用 requests + BeautifulSoup 解析页面</li>
+  <li style="margin-bottom: 6px;">自动 <strong>按分类创建文件夹</strong>，比如 "Resource Bank/Worksheets"、"Audio/Songs"</li>
+  <li style="margin-bottom: 6px;">运行脚本把PDF <strong>一个一个下载到对应文件夹</strong></li>
+  <li style="margin-bottom: 6px;">每下载完一个，再继续下一个，直到全部完成</li>
+</ul>
+
+<p style="margin-bottom: 14px;">整个过程我完全不用管，只用看它在终端里刷刷刷地跑进度条。它还会给我一个汇总——哪些下载成功了、哪些失败了、文件保存在哪里。</p>
+
+<p style="margin-bottom: 10px;">同样的方式，我又把 Phonics.com 也走了一遍：</p>
+
+<section style="background: #F0F0F0; padding: 14px 18px; border-radius: 6px; margin-bottom: 14px; font-size: 13px; color: #333; font-family: 'Courier New', monospace; border-left: 3px solid #5B9BD5;">
+  <p style="margin: 0; line-height: 1.6;">
+帮我写一个Python脚本，把这个网页里所有可以下载的PDF文件都下载下来：www.phonics.com<br><br>
+要求同上：分类保存、跳过已下载、失败重试2次
+  </p>
+</section>
+
+<p style="margin-bottom: 14px;">两条命令，两个网站，全部离线到手。</p>
+
+<!-- ==================== 03 ==================== -->
+<h2 style="font-size: 17px; font-weight: 700; color: #2C5F8A; border-left: 4px solid #5B9BD5; padding-left: 10px; margin: 28px 0 12px;">03 AI写出来的脚本长什么样</h2>
+
+<p style="margin-bottom: 10px;">如果你也想自己跑，其实核心逻辑非常简单：</p>
+
+<section style="background: #F8F8F8; padding: 14px 18px; border-radius: 6px; margin-bottom: 14px; font-family: 'Courier New', 'Consolas', monospace; font-size: 12px; line-height: 1.6; overflow-x: auto;">
+  <p style="margin: 0 0 4px; color: #888;"># 核心流程伪代码</p>
+  <p style="margin: 0 0 4px;"><span style="color: #008000;">import</span> requests</p>
+  <p style="margin: 0 0 4px;"><span style="color: #008000;">from</span> bs4 <span style="color: #008000;">import</span> BeautifulSoup</p>
+  <p style="margin: 0 0 8px;">&nbsp;</p>
+  <p style="margin: 0 0 4px;"><span style="color: #0000FF;"># 1. 获取页面，找出所有PDF链接</span></p>
+  <p style="margin: 0 0 4px;">response = requests.get(url)</p>
+  <p style="margin: 0 0 4px;">soup = BeautifulSoup(response.text, <span style="color: #A31515;">'html.parser'</span>)</p>
+  <p style="margin: 0 0 8px;">pdf_links = soup.find_all(<span style="color: #A31515;">'a'</span>, href=<span style="color: #008000;">lambda</span> h: h <span style="color: #008000;">and</span> h.endswith(<span style="color: #A31515;">'.pdf'</span>))</p>
+  <p style="margin: 0 0 4px;"><span style="color: #0000FF;"># 2. 解析分类路径，创建对应文件夹</span></p>
+  <p style="margin: 0 0 4px;"><span style="color: #008000;">for</span> link <span style="color: #008000;">in</span> pdf_links:</p>
+  <p style="margin: 0 0 4px;">&nbsp;&nbsp;&nbsp;&nbsp;category = 从链接或所在页面区域提取分类名</p>
+  <p style="margin: 0 0 4px;">&nbsp;&nbsp;&nbsp;&nbsp;save_path = os.path.join(base_dir, category, filename)</p>
+  <p style="margin: 0 0 8px;">&nbsp;&nbsp;&nbsp;&nbsp;os.makedirs(os.path.dirname(save_path), exist_ok=True)</p>
+  <p style="margin: 0 0 4px;"><span style="color: #0000FF;"># 3. 跳过已存在的文件</span></p>
+  <p style="margin: 0 0 4px;"><span style="color: #008000;">if</span> os.path.exists(save_path):</p>
+  <p style="margin: 0 0 8px;">&nbsp;&nbsp;&nbsp;&nbsp;<span style="color: #008000;">continue</span>  <span style="color: #0000FF;"># 已下载，跳过</span></p>
+  <p style="margin: 0 0 4px;"><span style="color: #0000FF;"># 4. 下载，失败自动重试2次</span></p>
+  <p style="margin: 0 0 4px;"><span style="color: #008000;">for</span> attempt <span style="color: #008000;">in</span> range(3):  <span style="color: #0000FF;"># 首次 + 2次重试</span></p>
+  <p style="margin: 0 0 4px;">&nbsp;&nbsp;&nbsp;&nbsp;<span style="color: #008000;">try</span>:</p>
+  <p style="margin: 0 0 4px;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;download_file(link, save_path)</p>
+  <p style="margin: 0 0 4px;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color: #008000;">break</span>  <span style="color: #0000FF;"># 成功则跳出重试循环</span></p>
+  <p style="margin: 0 0 4px;">&nbsp;&nbsp;&nbsp;&nbsp;<span style="color: #008000;">except</span> Exception <span style="color: #008000;">as</span> e:</p>
+  <p style="margin: 0 0 4px;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print(f<span style="color: #A31515;">"第{attempt+1}次失败: {e}"</span>)</p>
+  <p style="margin: 0 0 4px;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;time.sleep(2)</p>
+</section>
+
+<p style="margin-bottom: 14px;">AI实际生成的脚本要复杂得多——它会先分析网站的导航结构、找到分类页面的入口、递归遍历子页面、处理相对路径和绝对路径、进行文件名校验等等。但这些复杂活，统统交给AI就好。</p>
+
+<!-- ==================== 04 ==================== -->
+<h2 style="font-size: 17px; font-weight: 700; color: #2C5F8A; border-left: 4px solid #5B9BD5; padding-left: 10px; margin: 28px 0 12px;">04 最终成果</h2>
+
+<p style="margin-bottom: 10px;">两个网站下载完后，我的文件夹结构是这样的：</p>
+
+<section style="background: #F5F8FC; padding: 14px 18px; border-radius: 6px; margin-bottom: 14px; font-family: 'Courier New', 'Consolas', monospace; font-size: 13px; line-height: 1.7;">
+  <p style="margin: 0 0 2px;">📁 E:\jolly learning\</p>
+  <p style="margin: 0 0 2px;">&nbsp;&nbsp;&nbsp;├─ Resource Bank\</p>
+  <p style="margin: 0 0 2px;">&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;├─ Worksheets\</p>
+  <p style="margin: 0 0 2px;">&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;├─ Flashcards\</p>
+  <p style="margin: 0 0 2px;">&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;└─ Activity Sheets\</p>
+  <p style="margin: 0 0 2px;">&nbsp;&nbsp;&nbsp;├─ Audio\</p>
+  <p style="margin: 0 0 2px;">&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;├─ Songs\</p>
+  <p style="margin: 0 0 2px;">&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;└─ Sound Pronunciations\</p>
+  <p style="margin: 0 0 2px;">&nbsp;&nbsp;&nbsp;└─ Parent Guides\</p>
+  <p style="margin: 0 0 4px;">&nbsp;</p>
+  <p style="margin: 0 0 2px;">📁 E:\phonics.com\</p>
+  <p style="margin: 0 0 2px;">&nbsp;&nbsp;&nbsp;├─ Kindergarten\</p>
+  <p style="margin: 0 0 2px;">&nbsp;&nbsp;&nbsp;├─ Grade 1\</p>
+  <p style="margin: 0 0 2px;">&nbsp;&nbsp;&nbsp;└─ Grade 2\</p>
+</section>
+
+<p style="margin-bottom: 10px;">PDF全部按分类归好，想找什么直接打开对应的文件夹就行。以后给孩子打印练习册、做闪卡、听歌曲音频——<strong>全部离线，随时可用</strong>。</p>
+
+<!-- ==================== 05 ==================== -->
+<h2 style="font-size: 17px; font-weight: 700; color: #2C5F8A; border-left: 4px solid #5B9BD5; padding-left: 10px; margin: 28px 0 12px;">05 如果你想自己试试</h2>
+
+<p style="margin-bottom: 10px;">其实整个过程的核心不是Python，而是<strong>敢把需求扔给AI</strong>。</p>
+
+<p style="margin-bottom: 10px;">很多人看到"写脚本"三个字就退缩了，觉得那是程序员的事。但实际上，现在用AI编程助手，你只需要说清楚你要什么：</p>
+
+<ul style="padding-left: 20px; margin: 6px 0 14px; font-size: 14px;">
+  <li style="margin-bottom: 6px;">✅ 要下载什么？（页面URL）</li>
+  <li style="margin-bottom: 6px;">✅ 下载什么类型的文件？（PDF）</li>
+  <li style="margin-bottom: 6px;">✅ 保存到哪里？（指定文件夹路径）</li>
+  <li style="margin-bottom: 6px;">✅ 要不要分类？（按网站结构自动归类）</li>
+  <li style="margin-bottom: 6px;">✅ 要不要断点续传？（跳过已下载的）</li>
+  <li style="margin-bottom: 6px;">✅ 要不要容错？（失败重试）</li>
+</ul>
+
+<p style="margin-bottom: 10px;">把这些说清楚，AI就能帮你把脚本写出来、跑起来、甚至自动修复报错。你要做的就是在旁边看着它干活。</p>
+
+<section style="background: #FFF8E1; padding: 12px 16px; border-radius: 8px; margin-bottom: 14px; font-size: 13px; color: #8D6E00;">
+  <strong>💡 小建议</strong><br>
+  如果你也想下载这类教育资源网站，建议先观察网站结构：PDF链接是在当前页面直接列出，还是隐藏在分类导航下？AI会帮你处理，但你的需求说得越清楚，AI干活越精准。
+</section>
+
+<!-- ==================== 结尾 ==================== -->
+<h2 style="font-size: 17px; font-weight: 700; color: #2C5F8A; border-left: 4px solid #5B9BD5; padding-left: 10px; margin: 28px 0 12px;">写在最后</h2>
+
+<p style="margin-bottom: 10px;">Jolly Learning 和 Phonics.com 的内容质量很高，Jolly Phonics 的系统性尤其值得称道——42个发音一步步来，配套资源丰富到超乎想象。把这些资源离线下载下来，不管是自己备课、给孩子做练习，还是带到没有网络的地方用，都非常方便。</p>
+
+<p style="margin-bottom: 10px;">如果你手里还有其他好用的自然拼读网站，也可以试试同样的方法——<strong>需求说清楚，AI帮你干活，你只管收成果</strong>。</p>
+
+<section style="background: #E8F0FE; padding: 14px 16px; border-radius: 8px; margin-top: 20px; font-size: 14px; color: #2C5F8A; text-align: center; border: 1px solid #BDD7EE;">
+  <strong>📌 本文涉及的工具</strong><br>
+  <span style="font-size: 13px; color: #666;">OpenCode（AI编程助手）· Python · requests · BeautifulSoup</span><br>
+  <span style="font-size: 12px; color: #999;">Jolly Learning: jollylearning.com · Phonics.com: www.phonics.com</span>
+</section>
+
+</section>

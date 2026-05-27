@@ -1,0 +1,446 @@
+/* ============================================
+   OB 缤纷多彩可爱风 - 增强样式
+   基于 Blue Topaz 主题美化
+   自动生成 via OpenCode
+   ============================================ */
+
+/* ── 1. 彩色标题 ── */
+/* 通栏渐变标题：每个标题级不同颜色 */
+
+body {
+  --gradient-h1: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  --gradient-h2: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+  --gradient-h3: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+  --gradient-h4: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+  --gradient-h5: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);
+  --gradient-h6: linear-gradient(135deg, #fccb90 0%, #d57eeb 100%);
+}
+
+.HyperMD-header-1, h1, :is(h1, [data-heading]) {
+  background: var(--gradient-h1);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+.HyperMD-header-2, h2 {
+  background: var(--gradient-h2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.HyperMD-header-3, h3 {
+  background: var(--gradient-h3);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.HyperMD-header-4, h4 {
+  background: var(--gradient-h4);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.HyperMD-header-5, h5 {
+  background: var(--gradient-h5);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.HyperMD-header-6, h6 {
+  background: var(--gradient-h6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* 标题下滑线装饰 */
+:is(h1, h2, h3, h4, h5, h6)::after {
+  content: '';
+  display: block;
+  width: 100%;
+  height: 3px;
+  border-radius: 3px;
+  margin-top: 4px;
+  background: var(--gradient-h1);
+  opacity: 0.4;
+}
+h2::after { background: var(--gradient-h2); }
+h3::after { background: var(--gradient-h3); }
+h4::after { background: var(--gradient-h4); }
+h5::after { background: var(--gradient-h5); }
+h6::after { background: var(--gradient-h6); }
+
+
+/* ── 2. 花式复选框 ── */
+
+/* 基础复选框圆圈 */
+input[type="checkbox"] {
+  border-radius: 50% !important;
+  border: 2px solid var(--text-accent) !important;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+input[type="checkbox"]:checked {
+  background-color: var(--text-accent) !important;
+  border-color: var(--text-accent) !important;
+}
+
+/* 不同状态的自定义复选框颜色 */
+/* 使用 tasks 插件的 - [x] 已完成 和 - [ ] 未完成 */
+.markdown-preview-view ul > li.task-list-item[data-task="x"]::before,
+.markdown-source-view.mod-cm6 .HyperMD-task-line[data-task="x"] {
+  color: #43e97b;
+}
+.markdown-preview-view ul > li.task-list-item[data-task=">"]::before,
+.markdown-source-view.mod-cm6 .HyperMD-task-line[data-task=">"] {
+  content: "📎";
+}
+.markdown-preview-view ul > li.task-list-item[data-task="<"]::before,
+.markdown-source-view.mod-cm6 .HyperMD-task-line[data-task="<"] {
+  content: "🔄";
+}
+.markdown-preview-view ul > li.task-list-item[data-task="?"]::before,
+.markdown-source-view.mod-cm6 .HyperMD-task-line[data-task="?"] {
+  content: "❓";
+}
+.markdown-preview-view ul > li.task-list-item[data-task="!"]::before,
+.markdown-source-view.mod-cm6 .HyperMD-task-line[data-task="!"] {
+  content: "⭐";
+}
+.markdown-preview-view ul > li.task-list-item[data-task="-"]::before,
+.markdown-source-view.mod-cm6 .HyperMD-task-line[data-task="-"] {
+  content: "✖️";
+}
+.markdown-preview-view ul > li.task-list-item[data-task="/"]::before,
+.markdown-source-view.mod-cm6 .HyperMD-task-line[data-task="/"] {
+  content: "🕐";
+}
+
+
+/* ── 3. Callout 卡片美化 ── */
+
+.callout {
+  border-radius: 12px !important;
+  border-left-width: 4px !important;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.callout:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+}
+
+/* 各个 callout 类型的不同颜色 */
+.callout[data-callout="note"] {
+  border-left-color: #4facfe !important;
+}
+.callout[data-callout="note"] .callout-title {
+  color: #4facfe;
+}
+.callout[data-callout="tip"],
+.callout[data-callout="hint"],
+.callout[data-callout="important"] {
+  border-left-color: #43e97b !important;
+}
+.callout[data-callout="tip"] .callout-title,
+.callout[data-callout="hint"] .callout-title,
+.callout[data-callout="important"] .callout-title {
+  color: #43e97b;
+}
+.callout[data-callout="warning"],
+.callout[data-callout="caution"] {
+  border-left-color: #fee140 !important;
+}
+.callout[data-callout="warning"] .callout-title,
+.callout[data-callout="caution"] .callout-title {
+  color: #fccb90;
+}
+.callout[data-callout="danger"] {
+  border-left-color: #f5576c !important;
+}
+.callout[data-callout="danger"] .callout-title {
+  color: #f5576c;
+}
+.callout[data-callout="info"] {
+  border-left-color: #a18cd1 !important;
+}
+.callout[data-callout="info"] .callout-title {
+  color: #a18cd1;
+}
+.callout[data-callout="question"] {
+  border-left-color: #fa709a !important;
+}
+.callout[data-callout="question"] .callout-title {
+  color: #fa709a;
+}
+
+/* Callout 图标放大+彩色 */
+.callout-icon {
+  font-size: 1.2em;
+  margin-right: 6px;
+}
+
+
+/* ── 4. 引用块美化 ── */
+
+blockquote {
+  border-left: 4px solid var(--text-accent) !important;
+  border-radius: 0 10px 10px 0;
+  background: linear-gradient(135deg, rgba(79,172,254,0.06), rgba(0,242,254,0.06));
+  padding: 12px 18px;
+  margin: 12px 0;
+}
+
+
+/* ── 5. 标签美化 ── */
+
+.tag, .cm-hashtag {
+  border-radius: 20px !important;
+  padding: 1px 10px !important;
+  font-size: 0.8em !important;
+  font-weight: 600 !important;
+  transition: all 0.2s ease !important;
+  border: none !important;
+}
+.tag:hover, .cm-hashtag:hover {
+  transform: scale(1.08);
+  filter: brightness(1.15);
+}
+
+/* 不同标签不同颜色 */
+.tag[href*="/"]:not([href*="//"]) {
+  background: linear-gradient(135deg, #f093fb22, #f5576c22) !important;
+  color: #f5576c !important;
+}
+.tag:not([href*="/"]) {
+  background: linear-gradient(135deg, #4facfe22, #00f2fe22) !important;
+  color: #4facfe !important;
+}
+
+
+/* ── 6. 高亮/标记美化 ── */
+
+mark, .cm-s-obsidian span.cm-highlight {
+  background: linear-gradient(120deg, #f093fb33 0%, #fee14033 100%) !important;
+  border-radius: 4px;
+  padding: 0 4px;
+}
+
+/* 不同颜色的高亮（利用 mark 嵌套不同颜色名） */
+mark.pink, .cm-highlight.pink { background: linear-gradient(120deg, #f093fb44, #f5576c44) !important; }
+mark.green, .cm-highlight.green { background: linear-gradient(120deg, #43e97b44, #38f9d744) !important; }
+mark.blue, .cm-highlight.blue { background: linear-gradient(120deg, #4facfe44, #00f2fe44) !important; }
+mark.yellow, .cm-highlight.yellow { background: linear-gradient(120deg, #fee14044, #fa709a44) !important; }
+mark.purple, .cm-highlight.purple { background: linear-gradient(120deg, #a18cd144, #fbc2eb44) !important; }
+mark.orange, .cm-highlight.orange { background: linear-gradient(120deg, #fccb9044, #d57eeb44) !important; }
+
+
+/* ── 7. 表格美化 ── */
+
+table {
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+thead {
+  background: linear-gradient(135deg, #4facfe, #00f2fe);
+  color: white;
+}
+thead th {
+  font-weight: 700;
+  padding: 10px 14px;
+  border: none;
+}
+tbody td {
+  padding: 8px 14px;
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+tbody tr:nth-child(even) {
+  background: rgba(79,172,254,0.04);
+}
+tbody tr:hover {
+  background: rgba(79,172,254,0.08);
+}
+
+
+/* ── 8. 代码块美化 ── */
+
+pre {
+  border-radius: 10px !important;
+  border: 1px solid rgba(79,172,254,0.15) !important;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+code {
+  border-radius: 5px;
+  padding: 2px 6px;
+}
+
+/* 代码块语言标签 */
+pre[class*="language-"]::before {
+  content: attr(class);
+  display: block;
+  padding: 4px 12px;
+  font-size: 0.7em;
+  color: var(--text-muted);
+  border-bottom: 1px solid rgba(79,172,254,0.1);
+  margin-bottom: 8px;
+}
+
+
+/* ── 9. 文件列表美化 ── */
+
+.nav-file-title, .nav-folder-title {
+  border-radius: 8px !important;
+  margin: 1px 0;
+  transition: all 0.15s ease;
+}
+.nav-file-title:hover, .nav-folder-title:hover {
+  background: rgba(79,172,254,0.08) !important;
+}
+.nav-file-title.is-active {
+  background: linear-gradient(135deg, rgba(79,172,254,0.15), rgba(0,242,254,0.1)) !important;
+  border-left: 3px solid #4facfe;
+}
+
+
+/* ── 10. 侧栏/标签页美化 ── */
+
+.workspace-tab-header {
+  border-radius: 8px 8px 0 0 !important;
+}
+.workspace-tab-header.is-active {
+  box-shadow: 0 -2px 0 #4facfe inset;
+}
+
+/* 滚动条美化 */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #4facfe, #f093fb);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #00f2fe, #f5576c);
+}
+
+
+/* ── 11. 编辑器光标 ── */
+
+.cm-cursor, .cm-fat-cursor {
+  border-left-color: #f093fb !important;
+}
+.cm-fat-cursor {
+  background: rgba(240,147,251,0.3) !important;
+}
+
+
+/* ── 12. 加粗/斜体/下划线美化 ── */
+
+strong, .cm-strong {
+  color: var(--text-accent) !important;
+  font-weight: 700;
+}
+em, .cm-em {
+  color: #fa709a;
+}
+
+/* ── 13. 链接美化 ── */
+
+a, .cm-hmd-internal-link {
+  color: var(--text-accent) !important;
+  text-decoration: none !important;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s ease;
+}
+a:hover, .cm-hmd-internal-link:hover {
+  border-bottom-color: var(--text-accent);
+}
+.external-link {
+  background: none !important;
+  padding-right: 0 !important;
+}
+.external-link::after {
+  content: " ↗";
+  font-size: 0.8em;
+  opacity: 0.5;
+}
+
+
+/* ── 14. 图片美化 ── */
+
+img {
+  border-radius: 10px;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+  transition: transform 0.2s ease;
+}
+img:hover {
+  transform: scale(1.01);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+}
+
+
+/* ── 15. 无序列表圆点彩色 ── */
+
+ul li::marker {
+  color: #4facfe;
+}
+ul ul li::marker { color: #f093fb; }
+ul ul ul li::marker { color: #43e97b; }
+ul ul ul ul li::marker { color: #fee140; }
+ul ul ul ul ul li::marker { color: #fa709a; }
+
+
+/* ── 16. 水平分割线 ── */
+
+hr {
+  border: none;
+  height: 3px;
+  background: linear-gradient(90deg, #4facfe, #f093fb, #43e97b, #fee140);
+  border-radius: 3px;
+  opacity: 0.4;
+}
+
+
+/* ── 17. 标签页标题栏美化 ── */
+
+.workspace-tab-header-inner {
+  border-radius: 8px 8px 0 0;
+}
+.view-header {
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+}
+
+
+/* ── 18. 弹出提示/工具提示 ── */
+
+.tooltip {
+  border-radius: 8px !important;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+}
+
+
+/* ── 19. 选中文本 ── */
+
+::selection {
+  background: rgba(240,147,251,0.25) !important;
+}
+
+
+/* ── 20. 段落间距呼吸感 ── */
+
+p, li {
+  line-height: 1.7;
+}
+.markdown-preview-view p {
+  margin-block-start: 0.6em;
+  margin-block-end: 0.6em;
+}

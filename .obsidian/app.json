@@ -1,1 +1,16 @@
-{}
+{
+  "promptDelete": false,
+  "alwaysUpdateLinks": true,
+  "attachmentFolderPath": "_attachments",
+  "newFileLocation": "current",
+  "showUnsupportedFiles": false,
+  "showLineNumber": true,
+  "spellcheck": true,
+  "tabSize": 2,
+  "useTab": false,
+  "readableLineLength": true,
+  "strictLineBreaks": false,
+  "livePreview": true,
+  "defaultViewMode": "live",
+  "openBehavior": "daily"
+}
